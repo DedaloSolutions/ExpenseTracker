@@ -1,0 +1,32 @@
+<div id="header">
+  <h5 *ngIf="!loading">{{ language.get('Expenses') }}</h5>
+  <ion-skeleton-text *ngIf="loading" [animated]="true"></ion-skeleton-text>
+</div>
+
+<div id="content" [class.loading]="loading">
+  <ng-container *ngIf="!loading">
+    <!-- Placeholder -->
+    <div class="placeholder" *ngIf="todayExpenses.length === 0">
+      {{ language.get('No expenses found') }}
+    </div>
+
+    <!-- Spesa -->
+    <div class="expense" *ngFor="let expense of todayExpenses" (click)="click(expense)">
+      {{ expense.price }}€ - {{ expense.categoryId | getCategoryName: categories }}
+    </div>
+  </ng-container>
+
+  <!-- Placeholder di caricamento -->
+  <ng-container *ngIf="loading">
+    <div class="expense" *ngFor="let event of [{}, {}, {}, {}]">
+      <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+    </div>
+  </ng-container>
+</div>
+
+<!-- Tasto aggiungi -->
+<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+  <ion-fab-button (click)="add()">
+    <ion-icon name="add"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

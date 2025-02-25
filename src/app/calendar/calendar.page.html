@@ -1,0 +1,15 @@
+<ion-content [scrollY]="false">
+    <!-- Refresher -->
+    <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+        <ion-refresher-content></ion-refresher-content>
+    </ion-refresher>
+    
+    <div id="wrapper">
+        <!-- Calendario -->
+        <app-calendar #calendar [expenseList]="expenseList" /> 
+
+        <!-- Spese -->
+        <app-list #expenseList [calendar]="calendar" />
+    </div>
+</ion-content>
+

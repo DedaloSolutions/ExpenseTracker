@@ -1,0 +1,53 @@
+<!-- Titolo del calendario-->
+<div id="header">
+  <!-- Titolo -->
+  <h5 *ngIf="!loading">{{ title }}</h5>
+  <ion-skeleton-text *ngIf="loading" [animated]="true"></ion-skeleton-text>
+
+  <!-- Icone -->
+  <div class="icons" *ngIf="!loading">
+    <ion-icon (click)="goToPreviousMonth()" name="chevron-back-outline"></ion-icon>
+    <ion-icon (click)="goToNextMonth()" name="chevron-forward-outline"></ion-icon>
+  </div>
+
+  <div class="icons" *ngIf="loading">
+    <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+    <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+  </div>
+</div>
+
+<!-- Contenuto del calendario -->
+<div id="content">
+  <!-- Giorni della settimana -->
+  <div class="day header" [class.loading]="loading" *ngFor="let dayName of daysOfWeek">
+    <span *ngIf="!loading">{{ dayName }}</span>
+    <ion-skeleton-text *ngIf="loading" [animated]="true"></ion-skeleton-text>
+  </div>
+
+  <!-- Giorni -->
+  <ng-container *ngIf="!loading">
+    <!-- Giorni prima dell'inizio del mese -->
+    <div
+      class="day"
+      [class.selected]="day.date | sameDay: date"
+      [class.today]="day.date | sameDay: today"
+      [class.before]="day.type === 'before'"
+      [class.after]="day.type === 'after'"
+
+      *ngFor="let day of days"
+      (click)="date = day.date"
+    >
+      <div>{{ day.date.getDate() }}</div>
+      <div class="point" *ngIf="day.date | hasEvents: expenseList?.expenses"></div>
+    </div>
+  </ng-container>
+
+  <!-- Giorni fittizi -->
+  <ng-container *ngIf="loading">
+    <ion-skeleton-text
+      class="day"
+      *ngFor="let day of ({} | repeat: 42)"
+      [animated]="true"
+    />
+  </ng-container>
+</div>

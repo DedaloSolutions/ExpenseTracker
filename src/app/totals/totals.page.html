@@ -1,0 +1,50 @@
+<div id="header">
+  <!-- Anno -->
+  <ng-container *ngIf="!loading">
+    <ion-icon (click)="year = year - 1; load();" name="chevron-back-outline"></ion-icon>
+    <h3>{{ year }}</h3>
+    <ion-icon (click)="year = year + 1; load();" name="chevron-forward-outline"></ion-icon>
+  </ng-container>
+
+  <!-- Anno in caricamento -->
+  <ng-container *ngIf="loading">
+    <ion-skeleton-text [animated]="true" class="icon"></ion-skeleton-text>
+    <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+    <ion-skeleton-text [animated]="true" class="icon"></ion-skeleton-text>
+  </ng-container>
+</div>
+
+<div id="sub-header" (click)="selectMonth()">
+  <span>{{ language.get(months[monthIndex]) }}</span>
+</div>
+
+<div id="content">
+  <ng-container *ngIf="!loading">
+    <!-- Placeholder -->
+    <div class="placeholder" *ngIf="totals.length === 0">
+      {{ language.get('No categories found') }}
+    </div>
+
+    <!-- Categoria -->
+    <div class="total" *ngFor="let total of totals">
+      <span>{{ total.category.name }}</span>
+      {{ total.price }}€
+    </div>
+  </ng-container>
+
+  <!-- Placeholder di caricamento -->
+  <ng-container *ngIf="loading">
+    <div class="total" *ngFor="let total of [{}, {}, {}, {}]">
+      <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+    </div>
+  </ng-container>
+</div>
+
+<div id="footer">
+  <!-- "Totale" -->
+  <span *ngIf="!loading">{{ language.get('Total') }}</span>
+  <ion-skeleton-text *ngIf="loading" [animated]="true" class="icon"></ion-skeleton-text>
+  
+  <!-- Prezzo totale -->
+  {{ total }}€
+</div>

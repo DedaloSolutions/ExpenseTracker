@@ -1,0 +1,74 @@
+{
+    "it": {
+        "Expenses": "Spese",
+        "No expenses found": "Nessuna spesa presente",
+
+        "Edit": "Modifica",
+        "Delete": "Elimina",
+        "Cancel": "Annulla",
+        "Save": "Salva",
+
+        "View expense": "Visualizza spesa",
+        "Edit expense": "Modifica spesa",
+        "Add expense": "Aggiungi spesa",
+        "Date": "Data",
+        "Insert the date": "Inserisci una data",
+        "Price": "Costo",
+        "Insert the price": "Inserisci il prezzo",
+        "Insert a valid price": "Inserisci un prezzo valido",
+        "Category": "Categoria",
+        "Select a category": "Seleziona una categoria",
+
+        "Confirm deletion": "Conferma eliminazione",
+        "Are you sure to delete the expense?": "Sei sicuro di voler eliminare la spesa?",
+        "Are you sure to delete the category?": "Sei sicuro di voler eliminare la categoria?",
+        "No": "No",
+        "Yes": "Sì",
+
+        "Are you sure to exit without saving?": "Sei sicuro di voler uscire senza salvare le modifiche?",
+        "Stay": "Rimani",
+        "Exit": "Esci",
+        
+        "Saved successfully": "Salvato con successo",
+
+        "Categories": "Categorie",
+        "No categories found": "Nessuna categoria presente",
+
+        "View category": "Visualizza categoria",
+        "Edit category": "Modifica categoria",
+        "Add category": "Aggiungi categoria",
+        "Name": "Nome",
+        "Insert a name": "Inserisci un nome",
+
+        "Monday": "Lunedì",
+        "Mon": "Lun",
+        "Tuesday": "Martedì",
+        "Tue": "Mar",
+        "Wednesday": "Mercoledì",
+        "Wed": "Mer",
+        "Thursday": "Giovedì",
+        "Thu": "Gio",
+        "Friday": "Venerdì",
+        "Fri": "Ven",
+        "Saturday": "Sabato",
+        "Sat": "Sab",
+        "Sunday": "Domenica",
+        "Sun": "Dom",
+        "January": "Gennaio",
+        "February": "Febbraio",
+        "March": "Marzo",
+        "April": "Aprile",
+        "May": "Maggio",
+        "June": "Giugno",
+        "July": "Luglio",
+        "August": "Agosto",
+        "September": "Settembre",
+        "October": "Ottobre",
+        "November": "Novembre",
+        "December": "Dicembre",
+        "Yearly": "Annuale",
+
+        "Totals": "Totali",
+        "Total": "Totale"
+    }
+}

@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <!-- Tasto indietro -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="#"></ion-back-button>
+    </ion-buttons>
+    
+    <!-- Titolo -->
+    <ion-title *ngIf="add">{{ language.get('Add expense') }}</ion-title>
+    
+    <ng-container *ngIf="!add">
+      <ion-title *ngIf="edit">{{ language.get('Edit expense') }}</ion-title>
+      <ion-title *ngIf="!edit">{{ language.get('View expense') }}</ion-title>
+    </ng-container>
+
+    <!-- Tasto modifica -->
+    <ion-buttons slot="end" *ngIf="!add">
+      <ion-button fill="clear" (click)="toggleEdit()">
+        <ion-icon slot="icon-only" [name]="edit ? 'close' : 'create-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Data -->
+  <ion-item>
+    <ion-icon slot="start" name="calendar" aria-hidden="true"></ion-icon>
+    <ion-label>{{ language.get('Date') }}</ion-label>
+    
+    <ion-datetime-button
+      datetime="date"
+      mode="ios"
+
+      [disabled]="!edit && !add"
+
+      [class.ng-touched]="touched.date === true"
+      [class.ion-touched]="touched.date === true"
+      [class.ng-valid]="error.date === undefined"
+      [class.ion-valid]="error.date === undefined"
+      [class.ng-invalid]="error.date !== undefined"
+      [class.ion-invalid]="error.date !== undefined"
+    />
+
+    <ion-popover [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime
+          id="date"
+          presentation="date"
+          firstDayOfWeek="1"
+
+          [(ngModel)]="values.date"
+          (ionFocus)="touched.date = true"
+          (ionChange)="validate('date')"
+        />
+      </ng-template>
+    </ion-popover>
+  </ion-item>
+
+  <div class="error" *ngIf="error.date !== undefined">
+    {{ error.date }}
+  </div>
+
+  <!-- Prezzo -->
+  <ion-item>
+    <ion-icon slot="start" name="logo-euro" aria-hidden="true"></ion-icon>
+
+    <ion-input
+      name="title"
+      type="number"
+
+      [label]="language.get('Price')"
+
+      [(ngModel)]="values.price"
+      [readonly]="!edit && !add"
+
+      (ionFocus)="touched.price = true"
+      (ionBlur)="validate('price')"
+      (keydown)="onKeyDown($event)"
+
+      [class.ng-touched]="touched.price === true"
+      [class.ion-touched]="touched.price === true"
+      [class.ng-valid]="error.price === undefined"
+      [class.ion-valid]="error.price === undefined"
+      [class.ng-invalid]="error.price !== undefined"
+      [class.ion-invalid]="error.price !== undefined"
+    />
+  </ion-item>
+
+  <div class="error" *ngIf="error.price !== undefined">
+    {{ error.price }}
+  </div>
+  
+  <!-- Categoria -->
+  <ion-item>
+    <ion-icon slot="start" name="pricetag" aria-hidden="true"></ion-icon>
+
+    <ion-select
+      [attr.aria-label]="language.get('Category')"
+      [label]="language.get('Category')"
+
+      mode="ios"
+      interface="action-sheet"
+      [placeholder]="language.get('Select a category')"
+
+      [cancelText]="language.get('Cancel')"
+
+      [(ngModel)]="values.categoryId"
+      [disabled]="!edit && !add"
+
+      (ionFocus)="touched.categoryId = true"
+      (ionChange)="validate('categoryId')"
+
+      [class.ng-touched]="touched.categoryId === true"
+      [class.ion-touched]="touched.categoryId === true"
+      [class.ng-valid]="error.categoryId === undefined"
+      [class.ion-valid]="error.categoryId === undefined"
+      [class.ng-invalid]="error.categoryId !== undefined"
+      [class.ion-invalid]="error.categoryId !== undefined"
+    >
+      <ion-select-option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <div class="error" *ngIf="error.categoryId !== undefined">
+    {{ error.categoryId }}
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-button *ngIf="edit || add" color="primary" expand="block" (click)="submit()">{{ language.get('Save') }}</ion-button>
+</ion-footer>

@@ -1,0 +1,139 @@
+:host {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  > #header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    width: calc(100% - 8px);
+    height: 56px;
+    
+    margin: 4px;
+    padding: 10px;
+    
+    background-color: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+  
+    font-size: 24px;
+    border-radius: 10px;
+  
+    > h5 {
+      margin: 0;
+    }
+  
+    > ion-skeleton-text {
+      width: 35%;
+      height: 0.8em;
+  
+      border-radius: 0;
+    }
+    
+    > .icons {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+  
+      margin-left: auto;
+  
+      > * {
+        margin-left: 5px;
+      }
+  
+      > ion-icon {
+        font-size: 24px;
+        cursor: pointer;
+      }
+  
+      > ion-skeleton-text {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+  
+  > #content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    align-content: flex-start;
+    flex-wrap: wrap;
+  
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+
+    margin: 0 auto;
+  
+    > .day {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-direction: column;
+  
+      width: calc((100% / 7) - 10px);
+      aspect-ratio: 1;
+  
+      margin: 5px;
+      padding: 10px;
+  
+      border: thin solid var(--ion-color-primary);
+      border-radius: 10px; 
+  
+      text-align: center;
+      font-size: 14px;
+  
+      cursor: pointer;
+  
+      &.today {
+        background-color: var(--ion-color-primary);
+        color: var(--ion-color-primary-contrast);
+  
+        > .point {
+          background-color: var(--ion-color-primary-contrast);
+        }
+      }
+  
+      &.header {
+        height: auto;
+        aspect-ratio: auto;
+
+        padding: 4px;
+
+        cursor: default;
+  
+        &.loading {
+          padding: 0;
+          height: 45px;
+  
+          > ion-skeleton-text {
+            width: 100%;
+            height: 100%;
+  
+            margin: 0;
+          }
+        }
+      }
+  
+      &.before, &.after {
+        color: var(--ion-color-medium);
+        border-color: rgba(var(--ion-color-primary-rgb), 0.5);
+      }
+  
+      &.selected:not(.today) {
+        border-width: 3px;
+      }
+  
+      > .point {
+        width: 30%;
+        aspect-ratio: 1;
+  
+        background-color: var(--ion-color-primary);
+        border-radius: 50%;
+      }
+    }
+  }
+}
