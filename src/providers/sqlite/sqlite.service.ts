@@ -9,7 +9,7 @@ export class SQLiteService {
   public platform!: string;
 
   private dbConnection!: SQLiteDBConnection;
-  private readonly dbName: string = 'inovamed';
+  private readonly dbName: string = 'expensetracker';
   private readonly dbVersions: capSQLiteVersionUpgrade[] = [{
     statements: [
       `CREATE TABLE settings (
