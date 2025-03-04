@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { AlertController, ToastController } from '@ionic/angular';
+import { Capacitor } from '@capacitor/core';
+import { Directory, DownloadFileResult, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
+import { AlertController, Platform, ToastController } from '@ionic/angular';
 import { LanguageService, SQLiteService } from 'src/providers';
 
 @Component({
@@ -12,6 +15,7 @@ export class SettingsPage {
 
   constructor(private toast: ToastController,
               private alert: AlertController,
+              private platform: Platform,
               public language: LanguageService,
               private sqlite: SQLiteService) { }
 
@@ -19,27 +23,52 @@ export class SettingsPage {
    * Creo un dump JSON e lo scarica come file
    */
   async download() {
-    // Ottengo i dati dal database
-    const { values: categories } = await this.sqlite.query('SELECT * FROM category', []);
-    const { values: expenses } = await this.sqlite.query('SELECT * FROM expense', []);
+    return new Promise<void>(
+      async (resolve) => {
+        // Ottengo i dati dal database
+        const { values: categories } = await this.sqlite.query('SELECT * FROM category', []);
+        const { values: expenses } = await this.sqlite.query('SELECT * FROM expense', []);
 
-    // Creo il blob
-    const jsonString = JSON.stringify({ categories, expenses }, null, 4);
-    const blob = new Blob([jsonString], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
+        // Creo il blob
+        const jsonString = JSON.stringify({ categories, expenses }, null, 4);
 
-    // Creo il link di download
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'dump.json';
+        if(Capacitor.isNativePlatform()) {
+          // Salvo il file
+          const { uri } = await Filesystem.writeFile({
+            data: jsonString,
+            directory: Directory.Cache,
+            path: 'dump.json',
+            encoding: Encoding.UTF8
+          })
 
-    // Simulo il click sul link
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+          // Condivido il file
+          await Share.share({
+            dialogTitle: 'Condividi il backup',
+            url: uri
+          });
+        } else {
+          // Creo il blob
+          const blob = new Blob([jsonString], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
 
-    // Elimino il blob
-    URL.revokeObjectURL(url);
+          // Creo il link di download
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'dump.json';
+
+          // Simulo il click sul link
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          // Elimino il blob
+          URL.revokeObjectURL(url);
+
+          // Termino la promise
+          resolve();
+        }
+      }
+    )
   }
 
   /**
