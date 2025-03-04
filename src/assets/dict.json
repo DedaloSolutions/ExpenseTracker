@@ -70,6 +70,14 @@
         "Yearly": "Annuale",
 
         "Totals": "Totali",
-        "Total": "Totale"
+        "Total": "Totale",
+
+        "Settings": "Impostazioni",
+        "Download your expenses": "Scarica le tue spese in un'unico file",
+        "Upload your expenses": "Carica le tue spese da un backup",
+        "Are you sure you want to continue? The database will reset with the new data.": "Sei sicuro? Il database verrà resettato",
+        "Continue": "Continua",
+        "Database imported successfully": "Database importato con successo",
+        "Error during the database import": "Errore durante l'importazione del database"
     }
 }

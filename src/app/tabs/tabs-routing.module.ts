@@ -19,6 +19,10 @@ const routes: Routes = [
       {
         path: 'totals', 
         loadChildren: () => import('../totals/totals.module').then( m => m.TotalsPageModule)
+      },
+      {
+        path: 'settings',
+        loadChildren: () => import('../settings/settings.module').then( m => m.SettingsPageModule)
       }
     ]
   }
