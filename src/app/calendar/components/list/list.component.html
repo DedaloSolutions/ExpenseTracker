@@ -12,7 +12,13 @@
 
     <!-- Spesa -->
     <div class="expense" *ngFor="let expense of todayExpenses" (click)="click(expense)">
-      {{ expense.price }}€ - {{ expense.categoryId | getCategoryName: categories }}
+      <div class="info">
+        <div>{{ expense.price }}€</div>
+        <div>{{ expense.categoryId | getCategoryName: categories }}</div>
+      </div>
+      <div class="notes" *ngIf="expense.note">
+        {{ expense.note }}
+      </div>
     </div>
   </ng-container>
 

@@ -6,6 +6,7 @@ export default class Expense {
     constructor(public id: number,
                 public date: Date,
                 public price: number,
+                public note: string,
                 public categoryId: number) { }
     
     
@@ -15,6 +16,7 @@ export default class Expense {
                                                     expense.id,
                                                     expense.date,
                                                     expense.price,
+                                                    notes,
                                                     expense.categoryId
                                                 FROM expense
                                                 ${filters == undefined ? '' : 'WHERE expense.date BETWEEN ? AND ?'};`,
@@ -31,16 +33,17 @@ export default class Expense {
                 value.id,
                 new Date(value.date),
                 value.price,
+                value.notes,
                 value.categoryId
             )
         )
     }
 
-    static async add(sqlite: SQLiteService, { date, price, categoryId }: Omit<Expense, 'id'>): Promise<Expense> {
+    static async add(sqlite: SQLiteService, { date, price, note, categoryId }: Omit<Expense, 'id'>): Promise<Expense> {
         // Eseguo l'inserimento nel database
         const { changes } = await sqlite.run(
-            `INSERT INTO expense (date, price, categoryId) VALUES (?, ?, ?);`,
-            [ date.toISOString(), price, categoryId ]
+            `INSERT INTO expense (date, price, notes, categoryId) VALUES (?, ?, ?, ?);`,
+            [ date.toISOString(), price, note, categoryId ]
         );
 
         // Se non è stata inserita alcuna riga, restituisco un errore
@@ -48,15 +51,16 @@ export default class Expense {
             throw new Error('Error while inserting the expense');
 
         // Restituisco l'istanza della spesa appena creata
-        return new Expense(changes.lastId, date, price, categoryId);
+        return new Expense(changes.lastId, date, price, note, categoryId);
     }
 
-    static async edit(sqlite: SQLiteService, id: number, { date, price, categoryId }: Partial<Omit<Expense, 'id'>>): Promise<Expense> {
+    static async edit(sqlite: SQLiteService, id: number, { date, price, note, categoryId }: Partial<Omit<Expense, 'id'>>): Promise<Expense> {
         // Ottengo la spesa salvata nel database
         const { values } = await sqlite.query(`SELECT 
                                                     expense.id,
                                                     expense.date,
                                                     expense.price,
+                                                    notes,
                                                     expense.categoryId
                                                 FROM expense
                                                 WHERE id = ?`,
@@ -68,7 +72,7 @@ export default class Expense {
 
         // Estrapolo la spesa caricata dal database
         const value = values[0];
-        const expense = new Expense(value.id, new Date(value.date), value.price, value.categoryId);
+        const expense = new Expense(value.id, new Date(value.date), value.price, value.note, value.categoryId);
 
 
         // Costruisco la query di aggiornamento
@@ -93,13 +97,23 @@ export default class Expense {
             expense.price = price;
         }
 
+        // Note
+        if(note != undefined && note !== expense.note) {
+            // Aggiorno la query
+            query += 'notes = ? ';
+            params.push(note);
+
+            // Imposto il nuovo prezzo nell'istanza
+            expense.note = note;
+        }
+
         // Categoria
         if(categoryId != undefined && categoryId !== expense.categoryId) {
             // Aggiorno la query
             query += 'categoryId = ? ';
             params.push(categoryId);
 
-            // Imposto il nuovo prezzo nell'istanza
+            // Imposto la nuova categoria nell'istanza
             expense.categoryId = categoryId;
         }
 

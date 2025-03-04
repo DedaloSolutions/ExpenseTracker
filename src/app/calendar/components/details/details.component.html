@@ -125,6 +125,38 @@
   <div class="error" *ngIf="error.categoryId !== undefined">
     {{ error.categoryId }}
   </div>
+
+  <!-- Note -->
+  <ion-item>
+    <ion-icon slot="start" name="text" aria-hidden="true"></ion-icon>
+
+    <ion-textarea
+      [attr.aria-label]="language.get('Notes')"
+      [label]="language.get('Notes')"
+
+      [autoGrow]="true"
+      mode="ios"
+      [rows]="4"
+
+      [(ngModel)]="values.note"
+      [disabled]="!edit && !add"
+
+      (ionFocus)="touched.note = true"
+      (ionChange)="validate('note')"
+
+      [class.ng-touched]="touched.note === true"
+      [class.ion-touched]="touched.note === true"
+      [class.ng-valid]="error.note === undefined"
+      [class.ion-valid]="error.note === undefined"
+      [class.ng-invalid]="error.note !== undefined"
+      [class.ion-invalid]="error.note !== undefined"
+    >
+    </ion-textarea>
+  </ion-item>
+
+  <div class="error" *ngIf="error.note !== undefined">
+    {{ error.note }}
+  </div>
 </ion-content>
 
 <ion-footer>

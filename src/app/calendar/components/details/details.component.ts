@@ -237,6 +237,7 @@ export class DetailsComponent  implements OnInit, AfterViewInit {
     const body = {
       date: new Date(this.values.date!),
       price: this.values.price!,
+      note: this.values.note || '',
       categoryId: this.values.categoryId!
     }
 

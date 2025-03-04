@@ -68,12 +68,9 @@
         }
         
         > .expense {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-    
             width: calc(100% - (2 * 4px));
-    
+            height: auto;
+
             padding: 10px;
             margin: 5px 4px;
             
@@ -81,6 +78,29 @@
             border-radius: 10px;
 
             cursor: pointer;
+
+            > .info {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+
+                width: 100%;
+                height: auto;
+
+                > div {
+                    &:first-child {
+                        flex-grow: 1;
+                    }
+                }
+            }
+
+
+            > .notes {
+                margin-top: 6px;
+                
+                font-size: 0.9em;
+                color: var(--ion-color-medium);
+            }
         }
     
         > .placeholder {

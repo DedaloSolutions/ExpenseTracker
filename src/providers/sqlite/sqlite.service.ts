@@ -24,6 +24,7 @@ export class SQLiteService {
         id INTEGER PRIMARY KEY,
         date DATE NOT NULL,
         price DECIMAL(10,2) NOT NULL,
+        notes TEXT NOT NULL,
         categoryId INT NOT NULL,
         FOREIGN KEY (categoryId) REFERENCES category(id) ON DELETE CASCADE
       );`
