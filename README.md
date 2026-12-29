@@ -1,58 +1,88 @@
+<div align="center">
+
+<img src="public/icon.svg" alt="" width="72">
+
 # ExpenseTracker
 
-Un'app per tenere traccia delle spese su telefono, tablet e PC. Funziona interamente offline e, per chi vuole, si sincronizza con un piccolo server personale che può anche restare spento per giorni.
+Le tue spese su telefono, tablet e PC.<br>
+Funziona offline e, se vuoi, si sincronizza con un piccolo server personale.
 
-![Pagina delle spese su PC: calendario, elenco e dettaglio affiancati](docs/images/desktop-expenses.png)
+**[Prova la demo](https://dedalosolutions.github.io/ExpenseTracker/)** · [Installa il server](docs/server.md) · [Come funziona la sincronizzazione](docs/sync.md)
 
-<table>
-  <tr>
-    <td width="25%"><img src="docs/images/mobile-expenses.png" alt="Calendario del mese su telefono"></td>
-    <td width="25%"><img src="docs/images/mobile-add.png" alt="Inserimento di una spesa con tastierino e categorie"></td>
-    <td width="25%"><img src="docs/images/mobile-overview.png" alt="Riepilogo del mese su telefono"></td>
-    <td width="25%"><img src="docs/images/mobile-detail-dark.png" alt="Dettaglio di una spesa, tema scuro"></td>
-  </tr>
-</table>
+<img src="docs/images/desktop-expenses.png" alt="Pagina delle spese su PC: calendario, elenco e dettaglio affiancati" width="800">
 
-<details>
-  <summary>Riepilogo su tablet, tema scuro</summary>
-  <img src="docs/images/tablet-overview-dark.png" alt="Riepilogo su tablet con andamento, categorie e spese in arrivo" width="600">
-</details>
-
-Le immagini mostrano dati inventati.
+</div>
 
 ## Che cosa fa
 
-- **Inserimento in pochi tocchi:** importo, categoria, salva. Le categorie più usate sono sempre a portata di mano.
+- **Inserimento in pochi tocchi:** importo, categoria, salva.
 - **Calendario a colori:** i giorni in cui si è speso di più risaltano subito.
-- **Riepilogo:** andamento, confronto con lo stesso punto del mese scorso e previsione di fine mese.
-- **Spese previste:** assicurazione, bollo, abbonamenti, con quanto mettere da parte ogni mese.
+- **Riepilogo:** andamento, confronto con il mese scorso e previsione di fine mese.
+- **Spese previste:** assicurazione, bollo e abbonamenti, con quanto mettere da parte ogni mese.
 - **Spazi:** archivi separati, personali o condivisi, da assegnare ai singoli dispositivi.
-- **Su Android:** widget per la schermata Home e promemoria quando si arriva in un luogo in cui si spende di solito.
-- **Su iPhone e PC:** si installa dal browser e si apre anche senza rete. Serve un [indirizzo HTTPS](docs/server.md#iphone-e-browser), che può restare solo in casa.
 - **Backup in JSON**, italiano e inglese, tema chiaro e scuro.
 
-## Principi
+| Inserimento | Calendario | Riepilogo | Dettaglio |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/images/mobile-add.png" alt="Inserimento di una spesa con tastierino e categorie" width="190"> | <img src="docs/images/mobile-expenses.png" alt="Calendario del mese su telefono" width="190"> | <img src="docs/images/mobile-overview.png" alt="Riepilogo del mese su telefono" width="190"> | <img src="docs/images/mobile-detail-dark.png" alt="Dettaglio di una spesa, tema scuro" width="190"> |
 
-- **Prima il dispositivo.** Ogni operazione avviene sul database locale. Il server serve solo a scambiare le modifiche.
+Le immagini e la demo usano dati inventati.
+
+## Dove funziona
+
+| Dispositivo | Come si usa | In più |
+|---|---|---|
+| **Android** | App | Widget per la schermata Home e promemoria nei luoghi in cui si spende di solito |
+| **iPhone e PC** | Dal browser | Con un [indirizzo HTTPS](docs/server.md#iphone-e-browser), anche solo in casa, si installa e si apre senza rete |
+
+## Come funziona
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
+  <img src="docs/images/architecture-light.svg" alt="Nel dispositivo l'interfaccia usa il database locale. La sincronizzazione scambia le modifiche con il server facoltativo, solo quando è raggiungibile." width="680">
+</picture>
+
+- **Prima il dispositivo.** Ogni operazione avviene sul database locale. Il server serve solo a scambiare le modifiche e può restare spento per giorni.
 - **I dati restano a chi li inserisce.** Nessun account, nessuna statistica, nessun servizio esterno. Le posizioni non lasciano mai il telefono.
-- **Una sola interfaccia, tre formati.** Pannelli da trascinare su telefono, due colonne su tablet, tre su PC.
 
-## Architettura
+## Sviluppo
 
-```mermaid
-flowchart LR
-  subgraph Dispositivo
-    UI["Interfaccia<br>Nuxt 4, Vue, Nuxt UI"] --> R[Repository]
-    R --> DB[(SQLite)]
-    S[Sincronizzazione] <--> DB
-    A["Widget e promemoria<br>Kotlin"] <--> UI
-  end
-  subgraph "Server facoltativo"
-    API["API<br>Nitro"] <--> SDB[(SQLite)]
-    ADM[Amministrazione] --> API
-  end
-  S <-. "quando è raggiungibile" .-> API
+Serve Node 24 o successivo.
+
+```sh
+npm install
+npm run dev
 ```
+
+| Comando | A che cosa serve |
+|---|---|
+| `npm run lint` | Controlla lo stile del codice |
+| `npm run typecheck` | Controlla i tipi |
+| `npm test` | Esegue i test unitari |
+| `npm run build:demo` | Crea la demo in `.output-demo/public`, per un hosting statico |
+| `npm run android:sync` | Prepara il progetto Android |
+
+<details>
+<summary><b>Test nel browser e immagini di questa pagina</b></summary>
+
+Test nel browser:
+
+```sh
+npm run build && npm run build:server
+NUXT_APP_BASE_URL=/ExpenseTracker/ npm run build:demo
+npm run test:e2e
+```
+
+Immagini dell'app:
+
+```sh
+npm run build:demo && npm run screenshots
+```
+
+</details>
+
+<details>
+<summary><b>Struttura del progetto</b></summary>
 
 | Cartella | Contenuto |
 |---|---|
@@ -63,15 +93,24 @@ flowchart LR
 | [`android/`](android) | Progetto Capacitor, con widget e promemoria in Kotlin |
 | [`tests/`](tests) | Test unitari (Vitest) e nel browser (Playwright) |
 
-### Scelte tecniche
+</details>
+
+<details>
+<summary><b>Scelte tecniche</b></summary>
 
 - **SQLite ovunque.** Nativo su Android, compilato in WebAssembly nel browser, integrato in Node sul server: stesse tabelle e stesse regole in tutti e tre.
-- **Sincronizzazione scritta apposta**, senza librerie. Regge dispositivi offline a lungo, orologi sbagliati, accessi revocati e server ripristinati da un backup. È spiegata in [Come funziona la sincronizzazione](docs/sync.md).
+- **Sincronizzazione scritta apposta**, senza librerie. Regge dispositivi offline a lungo, orologi sbagliati, accessi revocati e server ripristinati da un backup.
 - **Importi in centesimi interi e giorni senza fuso orario**, per non avere mai errori di arrotondamento o spese che cambiano data.
 - **Un solo progetto Nuxt per app e server.** Condividono tipi e controlli, quindi non possono interpretare gli stessi dati in modo diverso.
+- **Una sola interfaccia, tre formati.** Pannelli da trascinare su telefono, due colonne su tablet, tre su PC.
 - **Accessibilità controllata a ogni modifica:** i test passano axe sulle pagine principali, nei due temi e nei tre formati.
 
-Lighthouse, sulla demo compressa e servita in locale:
+</details>
+
+<details>
+<summary><b>Risultati Lighthouse</b></summary>
+
+Misurati sulla demo compressa e servita in locale:
 
 | | Prestazioni | Accessibilità | Best practice | SEO |
 |---|:-:|:-:|:-:|:-:|
@@ -80,23 +119,7 @@ Lighthouse, sulla demo compressa e servita in locale:
 
 Su telefono pesa il primo download di SQLite; nell'app Android è già incluso.
 
-## Provarla
-
-Serve Node 24 o successivo.
-
-```sh
-npm install
-npm run dev
-```
-
-Per la demo con dati inventati, `npm run build:demo`: il risultato è in `.output-demo/public` e basta un hosting statico.
-
-| Comando | |
-|---|---|
-| `npm run lint` · `npm run typecheck` · `npm test` | Controlli e test unitari |
-| `npm run build && npm run build:server`<br>`NUXT_APP_BASE_URL=/ExpenseTracker/ npm run build:demo`<br>`npm run test:e2e` | Test nel browser |
-| `npm run android:sync` | Prepara il progetto Android |
-| `npm run build:demo && npm run screenshots` | Rifà le immagini di questa pagina |
+</details>
 
 ## Documentazione
 
