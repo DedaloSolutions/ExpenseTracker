@@ -1,6 +1,6 @@
 /** Reti domestiche e VPN personali, dove l'HTTP senza certificato è accettabile. */
 function isPrivateHost(host: string): boolean {
-  if (host === 'localhost' || host.endsWith('.local') || host === '[::1]' || /^\[f[cd]/.test(host))
+  if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.lan') || host === '[::1]' || /^\[f[cd]/.test(host))
     return true
 
   const match = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(host)

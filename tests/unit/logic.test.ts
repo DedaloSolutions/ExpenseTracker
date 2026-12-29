@@ -87,7 +87,8 @@ describe('indirizzo del server', () => {
     expect(parseServerUrl('spese.example.com/')).toBe('https://spese.example.com')
     expect(parseServerUrl('http://192.168.1.10:3000/settings')).toBe('http://192.168.1.10:3000')
     expect(parseServerUrl('http://casa.local')).toBe('http://casa.local')
-    for (const invalid of ['http://example.com', 'http://172.32.0.1', 'http://10.example.com', 'ftp://a.it', 'https://a:b@c.it', ''])
+    expect(parseServerUrl('http://spese.lan')).toBe('http://spese.lan')
+    for (const invalid of ['http://example.com', 'http://lan.example.com', 'http://172.32.0.1', 'http://10.example.com', 'ftp://a.it', 'https://a:b@c.it', ''])
       expect(parseServerUrl(invalid)).toBeNull()
   })
 

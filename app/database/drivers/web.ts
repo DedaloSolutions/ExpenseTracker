@@ -1,5 +1,6 @@
 import initSqlJs from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm-browser.wasm?url'
+import { createId } from '#shared/utils/create-id'
 import type { SqlConnection } from '../database'
 import { openSqlJs, type DatabaseStorage } from './sqljs'
 
@@ -23,15 +24,25 @@ async function createIndexedDbStorage(name: string): Promise<DatabaseStorage> {
   return {
     revision: () => read<string>('revision'),
     load: () => read<Uint8Array>('data'),
-    save: data => new Promise((resolve, reject) => {
-      const revision = crypto.randomUUID()
+    save: (data, previous) => new Promise((resolve, reject) => {
+      const revision = createId()
       const transaction = idb.transaction(STORE, 'readwrite')
-      transaction.objectStore(STORE).put(data, 'data')
-      transaction.objectStore(STORE).put(revision, 'revision')
+      const store = transaction.objectStore(STORE)
+      const saved = store.get('revision')
+      saved.onsuccess = () => {
+        if (saved.result !== previous) {
+          transaction.abort()
+          return
+        }
+
+        store.put(data, 'data')
+        store.put(revision, 'revision')
+      }
       transaction.oncomplete = () => resolve(revision)
-      transaction.onabort = () => reject(transaction.error)
+      transaction.onabort = () => reject(transaction.error ?? new Error('Database changed by another tab'))
     }),
-    lock: async work => await navigator.locks.request(`database:${name}`, work)
+    // Nelle pagine HTTP `navigator.locks` non esiste: resta il controllo della revisione in `save`
+    lock: async work => navigator.locks ? await navigator.locks.request(`database:${name}`, work) : await work()
   }
 }
 

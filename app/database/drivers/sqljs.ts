@@ -6,7 +6,8 @@ export interface DatabaseStorage {
   /** Cambia a ogni salvataggio: serve a capire se un'altra scheda ha scritto. */
   revision(): Promise<string | undefined>
   load(): Promise<Uint8Array | undefined>
-  save(data: Uint8Array): Promise<string>
+  /** Fallisce se la revisione salvata non è più `previous`, per non sovrascrivere un'altra scheda. */
+  save(data: Uint8Array, previous: string | undefined): Promise<string>
   /** Accesso esclusivo tra più schede dello stesso browser. */
   lock<T>(work: () => Promise<T>): Promise<T>
 }
@@ -48,7 +49,7 @@ export async function openSqlJs(sql: SqlJsStatic, storage?: DatabaseStorage): Pr
       const data = current().export()
       // export() riapre il database e azzera le impostazioni della connessione
       enableForeignKeys()
-      revision = await storage.save(data)
+      revision = await storage.save(data, revision)
     } catch (error) {
       // Il salvataggio è fallito: scarto la copia in memoria e riparto da quella salvata
       database?.close()

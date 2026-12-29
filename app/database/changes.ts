@@ -1,4 +1,5 @@
 import { rowColumns, type SpaceRows } from '#shared/utils/backup'
+import { createId } from '#shared/utils/create-id'
 import { recordKey } from '#shared/utils/relocate'
 import { changeFromRow, syncTableNames, syncTables, type SyncChange, type SyncTable } from '#shared/utils/sync'
 import type { SqlExecutor, SqlRow } from './database'
@@ -74,5 +75,5 @@ export async function tidySpaces(tx: SqlExecutor): Promise<void> {
   }
 
   if (count === 0)
-    await tx.run('INSERT INTO spaces (id, name, color, icon) VALUES (?, ?, ?, ?)', [crypto.randomUUID(), '', 'teal', 'user'])
+    await tx.run('INSERT INTO spaces (id, name, color, icon) VALUES (?, ?, ?, ?)', [createId(), '', 'teal', 'user'])
 }

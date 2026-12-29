@@ -1,4 +1,5 @@
 import type { SpacedEntity, SyncedEntity } from '#shared/types/entities'
+import { createId } from '#shared/utils/create-id'
 import type { SqlExecutor, SqlRow, SqlValue } from '../database'
 
 /** Collega ogni proprietà alla sua colonna. */
@@ -64,7 +65,7 @@ export function createRecordStore<T extends SyncedEntity>(
   /** Ora di modifica per gli aggiornamenti di più righe insieme: vuole `now()` come parametro. */
   const TOUCH = 'updated_at = MAX(?, updated_at + 1)'
 
-  async function insert(sql: SqlExecutor, input: Input<T>, id: string = crypto.randomUUID()): Promise<T> {
+  async function insert(sql: SqlExecutor, input: Input<T>, id: string = createId()): Promise<T> {
     const now = sql.now()
     const values = toValues(input)
     const names = ['id', 'created_at', 'updated_at', ...values.map(([column]) => column)]

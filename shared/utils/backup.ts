@@ -1,4 +1,5 @@
 import { BackupError, type BackupNotes } from './backup-error'
+import { createId } from './create-id'
 import { toIsoDate } from './date'
 import { isLegacyExpenseId, parseLegacyDump } from './legacy-dump'
 import { recordKey, relocate } from './relocate'
@@ -289,7 +290,7 @@ export function planImport(backup: ParsedBackup, context: ImportContext): Import
         throw new TypeError('Unknown space')
 
       const isKnown = spaces.some(({ id }) => id === source.space?.id)
-      const created = { name: '', color: 'teal', icon: 'user', ...source.space, id: source.space && !isKnown ? source.space.id : crypto.randomUUID() }
+      const created = { name: '', color: 'teal', icon: 'user', ...source.space, id: source.space && !isKnown ? source.space.id : createId() }
       newSpaces.push(created)
       space = { ...created, isRemote: false }
     }
