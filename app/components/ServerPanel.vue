@@ -14,7 +14,8 @@ const merge = useTemplateRef('merge')
 const hasSpaces = computed(() => list.value.some(({ isRemote }) => isRemote))
 
 const canScan = Capacitor.isNativePlatform()
-const form = reactive({ url: '', code: '', name: t(canScan ? 'sync.phone' : 'sync.browser') })
+// L'app web distribuita dal server si collega di solito a quello stesso server
+const form = reactive({ url: useRuntimeConfig().public.isServer ? location.origin : '', code: '', name: t(canScan ? 'sync.phone' : 'sync.browser') })
 const error = ref('')
 const connecting = ref(false)
 

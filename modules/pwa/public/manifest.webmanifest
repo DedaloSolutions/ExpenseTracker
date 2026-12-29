@@ -1,0 +1,15 @@
+{
+  "name": "ExpenseTracker",
+  "short_name": "Spese",
+  "description": "Le tue spese su telefono, tablet e PC: funziona offline e i dati restano tuoi.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

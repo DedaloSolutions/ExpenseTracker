@@ -258,7 +258,7 @@ Spese che si sanno in anticipo, anche solo con una stima: assicurazione, bollo, 
 - [ ] Ricerca rapida con `Ctrl/Cmd+K` e scorciatoie da tastiera
 - [ ] Conti, divisione delle spese tra persone e trasferimenti: già pronti nella branch `accounts`, tolti per tenere l'app semplice
 - [ ] Export CSV
-- [ ] PWA installabile
+- [x] PWA installabile, anche su iPhone
 - [ ] Budget mensili per categoria
 - [ ] Notifica prima della scadenza di una spesa prevista
 - [ ] Luoghi nella sincronizzazione e nel backup, a scelta

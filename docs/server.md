@@ -67,6 +67,74 @@ spese.example.com {
 
 In questo caso conviene esporre la porta 3000 solo in locale, scrivendo `"127.0.0.1:3000:3000"` in `compose.yaml`.
 
+### Solo in casa, senza esporre il server
+
+Serve comunque un dominio, ma punta all'indirizzo **locale** del server: da internet non si raggiunge nulla e sul router non si apre nessuna porta. Caddy dimostra di possedere il dominio creando un record DNS, quindi gli serve il plugin del proprio gestore. L'esempio usa Cloudflare; gli altri sono su [github.com/caddy-dns](https://github.com/caddy-dns).
+
+1. Nel router assegna al server un indirizzo fisso, ad esempio `192.168.1.10`.
+2. Nel DNS del dominio crea un record `A` da `spese.example.com` a `192.168.1.10`. Su Cloudflare va impostato **Solo DNS**, senza proxy.
+3. Crea un token API che possa modificare solo il DNS di quel dominio (**Zone → DNS → Edit**) e scrivilo nel file `.env`, che Git ignora: `CF_API_TOKEN=...`
+4. Accanto a `compose.yaml` crea questi due file.
+
+`Caddyfile`:
+
+```
+spese.example.com {
+  tls {
+    dns cloudflare {env.CF_API_TOKEN}
+  }
+  reverse_proxy expensetracker:3000
+}
+```
+
+`compose.override.yaml`, che Docker Compose legge da solo:
+
+```yaml
+services:
+  caddy:
+    build:
+      dockerfile_inline: |
+        FROM caddy:2-builder AS build
+        RUN xcaddy build --with github.com/caddy-dns/cloudflare
+        FROM caddy:2
+        COPY --from=build /usr/bin/caddy /usr/bin/caddy
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    environment:
+      CF_API_TOKEN: ${CF_API_TOKEN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+volumes:
+  caddy:
+```
+
+5. Avvia con `docker compose up -d --build` e apri `https://spese.example.com` da un dispositivo collegato alla rete di casa. Il primo certificato può richiedere qualche minuto: `docker compose logs caddy` mostra a che punto è.
+
+Se il nome non si apre in casa ma il server funziona, probabilmente il router blocca i domini che puntano a indirizzi locali (*DNS rebind protection*): va aggiunta un'eccezione per `spese.example.com`.
+
+Il nome del dominio compare nei registri pubblici dei certificati, quindi conviene sceglierne uno che non dica troppo. In alternativa al dominio, [Tailscale](https://tailscale.com/kb/1312/serve) offre un indirizzo HTTPS privato con `tailscale serve`, che funziona anche fuori casa.
+
+## iPhone e browser
+
+Aperta in HTTPS, l'app web si può installare e poi funziona anche senza rete. In HTTP resta utilizzabile, ma solo finché il server è raggiungibile.
+
+Su iPhone:
+
+1. A casa, apri in Safari l'indirizzo HTTPS del server.
+2. Tocca **Condividi → Aggiungi alla schermata Home**.
+3. Apri l'app **dalla nuova icona** e lasciala aperta qualche secondo, mentre salva i propri file.
+4. In **Impostazioni → Server e sincronizzazione** inserisci il codice creato in `/server`. Inquadrare il QR con la fotocamera aprirebbe Safari, che ha un archivio separato da quello dell'app.
+5. Prova in modalità aereo: chiudi l'app e riaprila.
+
+Fuori casa le spese restano in attesa sul telefono. Al rientro basta aprire l'app: iOS non la fa sincronizzare quando è chiusa.
+
+Quando il server viene aggiornato, l'app mostra **È disponibile una nuova versione** alla prima apertura in casa. **Aggiorna** la ricarica, senza toccare i dati.
+
+Eliminare l'icona cancella anche i dati dell'app: prima sincronizza o esporta un backup. Lo stesso vale se cambia l'indirizzo del server, perché per il telefono diventa un'altra app. Widget e promemoria dei luoghi ci sono solo su Android.
+
 ## Backup
 
 Il comando crea una copia coerente anche con il server acceso, poi la porta fuori dal contenitore:

@@ -28,6 +28,7 @@ Le immagini mostrano dati inventati.
 - **Spese previste:** assicurazione, bollo, abbonamenti, con quanto mettere da parte ogni mese.
 - **Spazi:** archivi separati, personali o condivisi, da assegnare ai singoli dispositivi.
 - **Su Android:** widget per la schermata Home e promemoria quando si arriva in un luogo in cui si spende di solito.
+- **Su iPhone e PC:** si installa dal browser e si apre anche senza rete. Serve un [indirizzo HTTPS](docs/server.md#iphone-e-browser), che può restare solo in casa.
 - **Backup in JSON**, italiano e inglese, tema chiaro e scuro.
 
 ## Principi
@@ -58,6 +59,7 @@ flowchart LR
 | [`app/`](app) | Interfaccia, database locale e sincronizzazione |
 | [`server/`](server) | API di sincronizzazione e amministrazione |
 | [`shared/`](shared) | Regole usate sia dall'app sia dal server: date, importi, conflitti, backup |
+| [`modules/pwa/`](modules/pwa) | Installazione dal browser e copia offline dell'app |
 | [`android/`](android) | Progetto Capacitor, con widget e promemoria in Kotlin |
 | [`tests/`](tests) | Test unitari (Vitest) e nel browser (Playwright) |
 

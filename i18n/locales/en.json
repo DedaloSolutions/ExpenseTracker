@@ -430,6 +430,10 @@
     "perMonth": "{amount} a month",
     "due": "To confirm: {name} | {count} planned expenses to confirm"
   },
+  "pwa": {
+    "updateReady": "A new version is available",
+    "update": "Update"
+  },
   "demo": {
     "title": "Demo with made-up data",
     "description": "Try anything: what you do stays in this browser.",

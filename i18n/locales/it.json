@@ -430,6 +430,10 @@
     "perMonth": "{amount} al mese",
     "due": "Da confermare: {name} | {count} spese previste da confermare"
   },
+  "pwa": {
+    "updateReady": "È disponibile una nuova versione",
+    "update": "Aggiorna"
+  },
   "demo": {
     "title": "Demo con dati inventati",
     "description": "Prova pure: quello che fai resta in questo browser.",

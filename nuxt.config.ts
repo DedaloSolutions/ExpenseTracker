@@ -32,7 +32,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    public: { isDemo }
+    public: { isDemo, isServer, isPwa: false }
   },
 
   // Cartelle separate, così le build non si sovrascrivono

@@ -9,7 +9,7 @@ const demoPort = 4175
 // Come su GitHub Pages, dove l'app sta in una sottocartella
 const demoBase = '/ExpenseTracker/'
 
-const testIgnore = ['sync.spec.ts', 'demo.spec.ts']
+const testIgnore = ['sync.spec.ts', 'demo.spec.ts', 'pwa.spec.ts']
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -25,8 +25,8 @@ export default defineConfig({
   },
   projects: [
     // Il server conserva i dati tra i test, quindi basta provarlo in un solo formato
-    { name: 'server', testMatch: 'sync.spec.ts', use: { baseURL: `http://localhost:${serverPort}`, viewport: { width: 1440, height: 900 } } },
-    { name: 'demo', testMatch: 'demo.spec.ts', use: { baseURL: `http://localhost:${demoPort}${demoBase}`, viewport: { width: 1440, height: 900 } } },
+    { name: 'server', testMatch: ['sync.spec.ts', 'pwa.spec.ts'], use: { baseURL: `http://localhost:${serverPort}`, viewport: { width: 1440, height: 900 } } },
+    { name: 'demo', testMatch: ['demo.spec.ts', 'pwa.spec.ts'], use: { baseURL: `http://localhost:${demoPort}${demoBase}`, viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', testIgnore, use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
     { name: 'tablet', testIgnore, use: { viewport: { width: 834, height: 1112 }, hasTouch: true } },
     { name: 'desktop', testIgnore, use: { viewport: { width: 1440, height: 900 } } }

@@ -1,6 +1,7 @@
 *
 !app
 !i18n
+!modules
 !public
 !server
 !shared

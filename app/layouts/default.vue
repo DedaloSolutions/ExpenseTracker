@@ -74,6 +74,7 @@ const links = [
     >
       <div class="mx-auto max-w-[100rem] px-4 py-6 md:px-6 md:py-8 xl:px-10">
         <DemoBanner v-if="$config.public.isDemo" />
+        <UpdateBanner />
         <RevokedSpaces />
         <slot />
       </div>
