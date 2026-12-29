@@ -35,7 +35,7 @@ async function reset() {
       <UButton
         icon="i-lucide-code-xml"
         variant="ghost"
-        to="https://github.com/elix01/ExpenseTracker"
+        to="https://github.com/DedaloSolutions/ExpenseTracker"
         target="_blank"
         :label="$t('demo.source')"
       />
