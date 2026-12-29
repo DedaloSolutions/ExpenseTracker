@@ -45,19 +45,23 @@ export const isLegacyExpenseId = (id: string) => id.startsWith(EXPENSE_PREFIX)
 const isLegacyNumber = (value: unknown): value is number =>
   Number.isSafeInteger(value) && (value as number) > NO_CATEGORY && (value as number) < 1e12
 
-/** La vecchia app salvava l'istante in UTC: la mezzanotte del 5 in Italia era ancora il 4. */
+/**
+ * Alle nuove spese la vecchia app sommava il fuso orario: le 23:42 del 28 diventavano `28T23:42:41.056Z`, e il giorno
+ * è quello scritto. Una data scelta a mano è invece un vero istante UTC, al minuto esatto: la mezzanotte del 5 era ancora il 4.
+ */
 function parseDate(value: unknown): { date: string, time: number } | null {
   if (typeof value !== 'string' && typeof value !== 'number')
     return null
 
   // Senza fuso orario il giorno è già quello scritto, qualunque sia il fuso di chi importa
   const isLocal = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}([T ][\d:.]+)?$/.test(value)
+  const isShifted = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(value) && !/:00(\.0+)?Z$/.test(value)
   const time = new Date(isLocal ? `${value.replace(' ', 'T').slice(0, 10)}T12:00:00Z` : value).getTime()
 
   if (Number.isNaN(time) || time < 0)
     return null
 
-  const date = isLocal ? value.slice(0, 10) : romeDay.format(time)
+  const date = isLocal || isShifted ? value.slice(0, 10) : romeDay.format(time)
   return isIsoDate(date) ? { date, time } : null
 }
 

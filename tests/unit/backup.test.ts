@@ -214,6 +214,22 @@ describe('file della vecchia app', () => {
     ])
   })
 
+  it('lascia al loro giorno le spese inserite di sera', async () => {
+    const target = await app()
+    const at = (id: number, date: string) => ({ id, date, price: id, notes: '', categoryId: 1 })
+    await target.backup.import(JSON.stringify({ ...dump, expenses: [
+      // La vecchia app sommava il fuso: l'ora scritta è già quella italiana
+      at(1, '2025-07-31T23:03:50.616Z'),
+      at(2, '2025-01-31T23:30:12.045Z'),
+      // Giorno scelto dal calendario
+      at(3, '2025-08-05T00:00:00.000Z')
+    ] }))
+
+    expect((await list(target)).map(({ date, amountCents }) => [date, amountCents])).toEqual([
+      ['2025-08-05', 300], ['2025-07-31', 100], ['2025-01-31', 200]
+    ])
+  })
+
   it('si può ricaricare: aggiunge le novità senza doppioni e senza toccare ciò che è stato modificato qui', async () => {
     const target = await app()
     await target.backup.import(JSON.stringify(dump))
