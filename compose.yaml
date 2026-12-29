@@ -1,0 +1,14 @@
+services:
+  expensetracker:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      # Serve solo a chi aggiorna un server installato prima degli spazi: al primo avvio mantiene la vecchia password
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - data:/data
+
+volumes:
+  data:

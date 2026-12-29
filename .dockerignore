@@ -1,0 +1,11 @@
+*
+!app
+!i18n
+!public
+!server
+!shared
+!eslint.config.mjs
+!nuxt.config.ts
+!package.json
+!package-lock.json
+!tsconfig.json

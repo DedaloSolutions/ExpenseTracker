@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Totale del mese e inserimento rapido</string>
+    <string name="widget_today">Oggi</string>
+    <string name="widget_add">Aggiungi spesa</string>
+    <string name="widget_hidden">Importo nascosto</string>
+</resources>

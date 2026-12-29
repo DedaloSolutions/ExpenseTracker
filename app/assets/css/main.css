@@ -1,0 +1,188 @@
+@import "tailwindcss" theme(static);
+@import "@nuxt/ui";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme static {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* PC: menu completo e tre colonne */
+  --breakpoint-xl: 75rem;
+
+  --color-petrol-50: oklch(97.5% 0.014 205);
+  --color-petrol-100: oklch(94% 0.032 205);
+  --color-petrol-200: oklch(88.5% 0.058 206);
+  --color-petrol-300: oklch(81% 0.088 207);
+  --color-petrol-400: oklch(73.5% 0.106 209);
+  --color-petrol-500: oklch(62% 0.104 212);
+  --color-petrol-600: oklch(52.5% 0.09 214);
+  --color-petrol-700: oklch(44.5% 0.075 216);
+  --color-petrol-800: oklch(38% 0.061 218);
+  --color-petrol-900: oklch(32% 0.049 220);
+  --color-petrol-950: oklch(23% 0.036 222);
+}
+
+:root {
+  --ui-radius: 0.375rem;
+  /* Tonalità scura, per un contrasto sufficiente con il testo bianco */
+  --ui-primary: var(--ui-color-primary-700);
+  --ui-error: var(--ui-color-error-700);
+  --ui-text-muted: var(--ui-color-neutral-600);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+  --app-canvas: var(--ui-color-neutral-100);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-error: var(--ui-color-error-400);
+  --ui-text-muted: var(--ui-color-neutral-400);
+  --ui-text-dimmed: var(--ui-color-neutral-400);
+  --app-canvas: var(--ui-color-neutral-950);
+}
+
+body {
+  background: var(--app-canvas);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Il colore della categoria è scelto dall'utente: lo sfondo è tenue e l'icona sempre leggibile */
+.category-tint {
+  background: color-mix(in oklab, var(--category) 16%, transparent);
+  color: var(--category-ink);
+}
+
+.dark .category-tint {
+  color: var(--category-ink-dark);
+}
+
+/* Cifre della stessa larghezza: gli importi non si spostano mentre cambiano */
+.amount {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 120ms ease-out, transform 120ms ease-out;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.page-leave-to {
+  opacity: 0;
+}
+
+/* Su mobile le finestre sono pannelli che salgono dal basso e si trascinano, vedi useSheet */
+@media (width < 48rem) {
+  .sheet {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    translate: none;
+    padding-bottom: var(--safe-bottom);
+    border-radius: 1.25rem 1.25rem 0 0;
+    overscroll-behavior: contain;
+    transition: border-radius 200ms, padding-top 200ms;
+  }
+
+  .sheet-expanded {
+    padding-top: var(--safe-top);
+    border-radius: 0;
+  }
+
+  .sheet::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    width: 2.25rem;
+    height: 0.25rem;
+    translate: -50%;
+    border-radius: 1rem;
+    background: var(--ui-border-accented);
+  }
+
+  .sheet-expanded::before {
+    top: calc(0.5rem + var(--safe-top));
+  }
+
+  .sheet[data-state="open"] {
+    animation: sheet-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .sheet[data-state="closed"] {
+    animation: sheet-out 200ms ease-in forwards;
+  }
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+}
+
+@keyframes sheet-out {
+  to { transform: translateY(100%); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(1rem); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.5rem); }
+}
+
+@keyframes pop {
+  50% { scale: 1.15; }
+}
+
+/* Righe aggiunte, tolte o spostate in un elenco */
+.row-enter-active,
+.row-leave-active,
+.row-move {
+  transition: opacity 220ms ease-out, transform 220ms ease-out;
+}
+
+.row-enter-from {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+}
+
+.row-leave-active {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.row-leave-to {
+  opacity: 0;
+  transform: translateX(1.5rem);
+}
+
+.pop-enter-active,
+.pop-leave-active {
+  transition: opacity 180ms ease-out, scale 180ms ease-out;
+}
+
+.pop-enter-from,
+.pop-leave-to {
+  opacity: 0;
+  scale: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

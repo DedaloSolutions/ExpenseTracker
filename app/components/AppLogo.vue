@@ -1,0 +1,36 @@
+<template>
+  <svg
+    viewBox="0 0 48 48"
+    aria-hidden="true"
+  >
+    <rect
+      width="48"
+      height="48"
+      rx="12"
+      class="fill-primary"
+    />
+    <g class="fill-default">
+      <rect
+        x="11"
+        y="13"
+        width="26"
+        height="5"
+        rx="2.5"
+      />
+      <rect
+        x="11"
+        y="21.5"
+        width="17"
+        height="5"
+        rx="2.5"
+      />
+      <rect
+        x="11"
+        y="30"
+        width="26"
+        height="5"
+        rx="2.5"
+      />
+    </g>
+  </svg>
+</template>

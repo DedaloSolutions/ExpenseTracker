@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel">Promemoria delle spese</string>
+    <string name="reminder_exit">Hai fatto una spesa qui?</string>
+    <string name="reminder_exit_named">Hai fatto una spesa da %1$s?</string>
+    <string name="reminder_stay">Hai una spesa da inserire?</string>
+    <string name="reminder_stay_named">Hai una spesa da inserire per %1$s?</string>
+    <string name="reminder_text">Tocca per aggiungerla.</string>
+    <string name="reminder_text_category">Tocca per aggiungerla. Ultima categoria: %1$s.</string>
+    <string name="reminder_add">Aggiungi</string>
+    <string name="reminder_later">Non ora</string>
+    <string name="reminder_ignore">Ignora questo luogo</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel">Expense reminders</string>
+    <string name="reminder_exit">Did you spend anything here?</string>
+    <string name="reminder_exit_named">Did you spend anything at %1$s?</string>
+    <string name="reminder_stay">Do you have an expense to add?</string>
+    <string name="reminder_stay_named">Do you have an expense to add from %1$s?</string>
+    <string name="reminder_text">Tap to add it.</string>
+    <string name="reminder_text_category">Tap to add it. Last category: %1$s.</string>
+    <string name="reminder_add">Add</string>
+    <string name="reminder_later">Not now</string>
+    <string name="reminder_ignore">Ignore place</string>
+</resources>

@@ -1,0 +1,52 @@
+name: Release
+
+# Un tag come v2.0.0 crea una bozza di release con l'APK firmato, vedi docs/release.md
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Controlla che il tag corrisponda alla versione
+        run: |
+          test "$VERSION" = "v$(node -p "require('./package.json').version")"
+          grep -qF "versionName \"${VERSION#v}\"" android/app/build.gradle
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run android:sync
+      - name: Prepara la chiave
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE"
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+      - run: ./gradlew testDebugUnitTest assembleRelease
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - name: Verifica la firma e crea la bozza
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK="expensetracker-${VERSION#v}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$APK"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs "$APK"
+          sha256sum "$APK" > "$APK.sha256"
+          gh release create "$VERSION" "$APK" "$APK.sha256" --draft --generate-notes

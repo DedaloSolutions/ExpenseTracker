@@ -3,11 +3,15 @@ node_modules/
 
 # Nuxt
 .nuxt/
+.nuxt-server/
+.nuxt-demo/
 .output/
+.output-server/
+.output-demo/
 .data/
 .nitro/
 .cache/
-dist/
+dist
 
 # Test
 coverage/
